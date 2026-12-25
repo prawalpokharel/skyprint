@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "skyprint"
+version = "0.1.0"
+description = "Night-sky posters for any date, time and place, offline. MIT code; bundled ESA Hipparcos star data is CC BY-NC 3.0 IGO (non-commercial)."
+readme = "README.md"
+license = "MIT AND LicenseRef-CC-BY-NC-3.0-IGO AND CC-BY-4.0 AND BSD-3-Clause AND OFL-1.1 AND CC0-1.0"
+license-files = ["LICENSE", "src/skyprint/data/NOTICES.md", "src/skyprint/data/LICENSE-d3-celestial.txt", "src/skyprint/data/fonts/OFL-*.txt"]
+authors = [{ name = "Prawal Pokharel" }]
+requires-python = ">=3.9"
+keywords = ["astronomy", "star map", "night sky", "poster", "skyfield", "cli"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+    "skyfield>=1.46",
+    "uharfbuzz>=0.39",
+    "matplotlib>=3.6",
+    "numpy>=1.22",
+    "pillow>=8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/prawalpokharel/skyprint"
+Issues = "https://github.com/prawalpokharel/skyprint/issues"
+"Data and font notices" = "https://github.com/prawalpokharel/skyprint/blob/main/src/skyprint/data/NOTICES.md"
+
+[project.scripts]
+skyprint = "skyprint.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skyprint"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "tools", "docs", "examples", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
